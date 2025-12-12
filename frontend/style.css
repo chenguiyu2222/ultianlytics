@@ -1,0 +1,166 @@
+/* 整个网页背景 */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    color: #222;
+    background-image: url('images/background3.jpg'); /* 替换成你的图片路径 */
+    background-size: cover;       /* 让图片铺满整个网页 */
+    background-position: center;  /* 居中显示 */
+    background-repeat: no-repeat; /* 不重复 */
+    background-attachment: fixed; /* 背景固定不随滚动移动 */
+}
+
+/* 页面主要内容容器 */
+.container {
+    max-width: 1200px;            /* 内容最大宽度 */
+    margin: 30px auto;            /* 居中显示 */
+    background-color: rgba(255, 255, 255, 0.95); /* 半透明白色背景 */
+    border-radius: 12px;
+    padding: 40px 50px;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+}
+
+/* 顶部导航栏 */
+.navbar {
+    background: #004aad;
+    padding: 12px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+.navbar li {
+    display: inline-block;
+    margin: 0 18px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.navbar a:hover {
+    text-decoration: underline;
+}
+
+/* 页面标题和段落 */
+.page-section h2 {
+    border-left: 6px solid #004aad;
+    padding-left: 12px;
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.page-section p {
+    line-height: 1.8;
+}
+
+/* 分析区域 */
+.analysis-section {
+    margin-top: 50px;
+}
+
+.analysis-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: nowrap;      /* 保证左右并排 */
+}
+
+.heatmap-card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    flex: 0 70%;
+    max-width:45%;
+    box-shadow: 0px 3px 13px rgba(0,0,0,0.07);
+}
+
+.heatmap-card h4 {
+    margin-top: 0;
+    font-size: 18px;
+    color: #333;
+}
+
+.heatmap {
+    width: 100%;
+    height: 550px;
+}
+
+/* 高亮框 */
+.highlight-box {
+    border-left: 5px solid #0077ff;
+    padding: 18px 20px;
+    margin: 45px 0;
+    background: #f4f9ff;
+    font-weight: 600;
+    font-size: 1.3rem;
+    line-height: 1.8;
+    border-radius: 6px;
+}
+.image-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: nowrap;
+    margin: 20px 0;
+}
+
+.equal-img {
+    height: 600px;      /* 设置统一高度（你可以调整） */
+    width: auto;        /* 自动缩放宽度保持比例 */
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+.method-img {
+  width: 80%;        /* 自动缩放，不会太大 */
+  max-width: 600px;   /* 防止超宽 */
+  display: block;
+  margin: 20px auto;  /* 图片居中并上下留白 */
+  border-radius: 8px; /* 可选，让图片更好看 */
+}
+.method-flex-box {
+  display: flex;
+  gap: 20px;                 /* image spacing */
+  align-items: center;       /* vertical alignment */
+  justify-content: center;
+  margin: 20px 0;
+}
+
+/* Left picture */
+.method-main-img {
+  width: 450px;              /* You can adjust */
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+/* Right GIF column */
+.method-gif-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;                 /* space between GIFs */
+}
+
+/* GIF size */
+.method-gif {
+  width: 300px;              /* smaller GIF width */
+  border-radius: 6px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #004aad;
+    color: white;
+    margin-top: 40px;
+}

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exploration | Frisbee Dashboard</title>
+
+  <style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f5f7fa;
+    padding: 20px;
+  }
+
+  h1 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    margin-top: 0;
+  }
+
+  .card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    box-sizing: border-box;
+  }
+
+  .container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: stretch; /* 左右等高 */
+  }
+
+  .left-column, .right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-sizing: border-box;
+  }
+
+  /* 左列：Heatmap */
+  .left-column {
+    flex: 0 0 30%;
+    min-width: 200px;
+  }
+
+  /* 右列：Pass Network */
+  .right-column {
+    flex: 0 0 67%;
+    min-width: 400px;
+  }
+
+  /* 卡片内部自适应高度 */
+  .left-column .card,
+  .right-column .card {
+    display: flex;
+    flex-direction: column;
+    height: 500px; /* 固定高度，可根据需要调整 */
+  }
+
+  /* Heatmap 图片填满父容器 */
+  #team-heatmap-img {
+    flex: 1;
+    width: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .upload-box {
+    padding: 20px;
+    border: 2px dashed #aaa;
+    border-radius: 10px;
+    text-align: center;
+    background: #fafafa;
+    box-sizing: border-box;
+  }
+
+  .upload-box p {
+    font-size: 14px;
+    margin-top: 10px;
+    color: #555;
+  }
+
+  .upload-box .note {
+    font-size: 13px;
+    color: #333;
+    margin-top: 10px;
+    line-height: 1.4;
+  }
+
+  select {
+    padding: 6px;
+    font-size: 16px;
+    margin-right: 10px;
+  }
+
+  /* Pass Network 容器 */
+  #pass-network {
+    flex: 1; /* 填满父容器 */
+    width: 100%;
+  }
+
+  /* 底部两大卡片并排 */
+  .full-width-section {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .bottom-card {
+    flex: 1 1 48%;
+    min-width: 300px;
+  }
+
+  .chart-box {
+    width: 100%;
+    height: 300px;
+  }
+
+  /* 响应式 */
+  @media (max-width: 900px) {
+    .container {
+      flex-direction: column;
+    }
+    .left-column, .right-column {
+      min-width: 100%;
+      flex: 1 1 100%;
+    }
+    .left-column .card,
+    .right-column .card {
+      height: auto; /* 手机端自适应 */
+    }
+    .full-width-section {
+      flex-direction: column;
+    }
+    .bottom-card {
+      flex: 1 1 100%;
+    }
+  }
+  </style>
+</head>
+
+<body>
+  <h1>Exploration Dashboard</h1>
+  <p>Upload your CSV to start exploring frisbee team and player behavior.</p>
+
+  <!-- UPLOAD -->
+  <div class="card">
+    <h2>Upload CSV</h2>
+    <div class="upload-box">
+        <input type="file" id="csv-upload" accept=".csv">
+        <p>Once uploaded, the dashboard will automatically load all players.</p>
+
+        <p style="margin-top: 10px;">
+        Need a sample?  
+        <a href="/backend/zookeepers.csv" download 
+            style="color:#1f77b4; font-weight:bold; text-decoration:underline; cursor:pointer;">
+            Download example CSV (zookeepers.csv)
+        </a>
+        </p>
+
+        <p class="note" style="margin-top: 10px;">
+        The data file should be in CSV format and include the following columns:<br>
+        <strong>x1, y1, x2, y2, thrower, receiver, pass_type</strong>
+        </p>
+    </div>
+  </div>
+
+  <!-- 左右主体 -->
+  <div class="container">
+    <!-- LEFT: Heatmap -->
+    <div class="left-column">
+      <div class="card">
+        <h2>Team Heatmap Analysis</h2>
+        <img id="team-heatmap-img">
+      </div>
+    </div>
+
+    <!-- RIGHT: Pass Network -->
+    <div class="right-column">
+      <div class="card">
+        <h2>Pass Network Analysis</h2>
+        <div id="pass-network"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部全局与玩家统计 -->
+  <div class="full-width-section">
+    <div class="card bottom-card">
+      <h2>Overall Pass Statistics</h2>
+      <div id="global-pass-count" class="chart-box"></div>
+      <div id="global-pass-success" class="chart-box" style="margin-top:15px;"></div>
+    </div>
+
+    <div class="card bottom-card">
+      <h2>Pass Statistics by Player</h2>
+      <label>Select Player:</label>
+      <select id="player-select"></select>
+
+      <div id="player-pass-count" class="chart-box" style="margin-top:15px;"></div>
+      <div id="player-pass-success" class="chart-box" style="margin-top:15px;"></div>
+    </div>
+  </div>
+  <!-- Possession Trajectory Analysis -->
+    <div class="card">
+    <h2>Possession Trajectory Analysis</h2>
+    <div id="possession-plots" style="display:flex; flex-wrap:wrap; gap:20px;"></div>
+    </div>
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js"></script>
+  <script src="exploration.js"></script>
+</body>
+</html>

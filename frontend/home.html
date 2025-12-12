@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ultilytics-A Platform for ultimate frisbee data analysis</title>
+
+  <style>
+    /* ============= 页面背景图 ============= */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Helvetica", "Arial", sans-serif;
+      height: 100vh;
+
+      background-image: url("images/Home.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
+      /* 遮罩层提高文字可读性 */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      backdrop-filter: blur(4px);
+    }
+
+    /* ============= 中央玻璃卡片 ============= */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.20);
+      padding: 50px 70px;
+      border-radius: 18px;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      text-align: center;
+      color: white;
+    }
+
+    h1 {
+      font-size: 42px;
+      margin-bottom: 35px;
+      font-weight: 600;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    }
+
+    /* ============= 按钮 ============= */
+    .button-container {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 25px;
+    }
+
+    .nav-btn {
+      padding: 16px 38px;
+      font-size: 20px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+      transition: 0.25s ease;
+    }
+
+    .report-btn {
+      background: rgba(0, 123, 255, 0.85);
+    }
+    .report-btn:hover {
+      background: rgba(0, 88, 185, 0.95);
+      transform: scale(1.05);
+    }
+
+    .explore-btn {
+      background: rgba(40, 167, 69, 0.85);
+    }
+    .explore-btn:hover {
+      background: rgba(28, 120, 50, 0.95);
+      transform: scale(1.05);
+    }
+
+    /* ============= 手机端适配 ============= */
+    @media (max-width: 600px) {
+      .glass-card {
+        width: 90%;
+        padding: 35px 25px;
+      }
+
+      h1 {
+        font-size: 32px;
+      }
+
+      .button-container {
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .nav-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="glass-card">
+    <h1>Ultimate Frisbee<br>Analysis Portal</h1>
+
+    <div class="button-container">
+      <div>
+        <button class="nav-btn report-btn" onclick="location.href='index.html'">
+          Report
+        </button>
+        <p style="color:white; margin-top:8px; font-size:14px;">
+          Auto-generated analysis based on official UFA stats data.
+        </p>
+      </div>
+
+      <div>
+        <button class="nav-btn explore-btn" onclick="location.href='exploration.html'">
+          Exploration
+        </button>
+        <p style="color:white; margin-top:8px; font-size:14px;">
+          Upload your own team’s CSV file to explore custom analytics.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
